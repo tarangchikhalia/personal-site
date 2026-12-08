@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+
+const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const fmt = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+<Base>
+  <header>
+    <h1>{SITE.statement}</h1>
+    <p class="lede">{SITE.tagline}</p>
+  </header>
+  <section>
+    <h2>Writings</h2>
+    {posts.length === 0
+      ? <p class="empty">No posts yet. Add a markdown file to src/content/blog.</p>
+      : <div class="posts">
+          {posts.map((post) => (
+            <a class="post-row" href={`/blog/${post.id}/`}>
+              <span>{post.data.title}</span>
+              <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
+            </a>
+          ))}
+        </div>}
+  </section>
+</Base>

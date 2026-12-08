@@ -1,0 +1,43 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/global.css';
+import { SITE } from '../config';
+
+interface Props { title?: string; description?: string; }
+const { title, description = SITE.description } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="name" href="/">{SITE.name}</a>
+        <span class="nav-links">
+          <a target="_blank" href={SITE.github}>GitHub</a>
+          <a target="_blank" href={SITE.linkedin}>LinkedIn</a>
+          <a target="_blank" href={`mailto:${SITE.email}`}>Email</a>
+        </span>
+      </nav>
+      <slot />
+      <footer class="footer">
+        <a target="_blank" href="/rss.xml">RSS</a>
+      </footer>
+    </div>
+  </body>
+</html>
