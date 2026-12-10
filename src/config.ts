@@ -7,4 +7,6 @@ export const SITE = {
   github: "https://github.com/tarangchikhalia",
   linkedin: "https://www.linkedin.com/in/tarangchikhalia",
   email: "me@tarangchikhalia.com",
+  description:
+    "Software engineer in Ottawa writing about AI systems in production.",
 };
